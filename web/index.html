@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplitPay — group tabs on Stellar</title>
+<style>
+  :root { --fg:#16202a; --mut:#5b6b7b; --acc:#3b5bdb; --ok:#2f9e44; --bg:#f6f8fb; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px; }
+  h1 { margin: 0 0 4px; } .sub { color: var(--mut); margin: 0 0 18px; }
+  section { background: #fff; border: 1px solid #e3e8ef; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: var(--mut); margin: 8px 0 3px; }
+  input { width: 100%; padding: 7px 9px; border: 1px solid #cfd7e2; border-radius: 6px; font: inherit; }
+  .row { display: flex; gap: 8px; margin-bottom: 6px; } .row input:first-child { flex: 3; } .row input:nth-child(2) { flex: 1; }
+  button { background: var(--acc); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; margin: 8px 6px 0 0; }
+  button.ghost { background: #e7ecf5; color: var(--fg); }
+  button:disabled { opacity: .5; cursor: default; }
+  .bar { height: 14px; background: #e7ecf5; border-radius: 7px; overflow: hidden; margin: 8px 0; }
+  .bar > div { height: 100%; background: var(--ok); width: 0; transition: width .4s; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } td { padding: 4px 2px; border-bottom: 1px solid #eef1f5; }
+  .addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+  .pill { padding: 1px 8px; border-radius: 9px; font-size: 12px; background: #e7ecf5; }
+  .pill.ok { background: #d3f9d8; color: #1b5e20; }
+  #log { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; color: var(--mut); max-height: 160px; overflow: auto; }
+  #qr img { image-rendering: pixelated; } .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SplitPay</h1>
+  <p class="sub">Split a bill into fixed shares. Everyone pays into escrow; the last share releases the full amount to the payee. Not full by the deadline? Everyone takes their money back. Stellar <b>testnet</b> only.</p>
+
+  <section>
+    <label>SplitPay contract id</label>
+    <input id="contract" placeholder="C... (from deployments/testnet.json)">
+    <label>Token contract (default: native XLM SAC on testnet)</label>
+    <input id="token" value="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC">
+    <button id="connect">Connect Freighter</button> <span id="me" class="addr"></span>
+  </section>
+
+  <section id="openBox">
+    <h3>Open a tab</h3>
+    <label>Payee (who receives the total)</label>
+    <input id="payee" placeholder="G...">
+    <label>Deadline (hours from now)</label>
+    <input id="hours" type="number" value="24" min="1">
+    <label>Payers and shares (XLM)</label>
+    <div id="rows"></div>
+    <button class="ghost" id="addRow">+ payer</button>
+    <button id="openBtn">Open tab</button>
+  </section>
+
+  <section id="tabBox" class="hidden">
+    <h3>Tab #<span id="tabId"></span> <span id="status" class="pill"></span></h3>
+    <div class="bar"><div id="fill"></div></div>
+    <div id="progress"></div>
+    <table id="payers"></table>
+    <button id="payBtn" class="hidden">Pay my share</button>
+    <button id="refundBtn" class="ghost hidden">Refund my share</button>
+    <button id="cancelBtn" class="ghost hidden">Cancel tab</button>
+    <h4>Share this tab</h4>
+    <input id="link" readonly onclick="this.select()">
+    <div id="qr"></div>
+  </section>
+
+  <section><b>Log</b><div id="log"></div></section>
+</main>
+
+<script src="https://unpkg.com/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js"></script>
+<script src="https://unpkg.com/@stellar/freighter-api@6.0.1/build/index.min.js"></script>
+<script src="https://unpkg.com/qrcode-generator@2.0.4/dist/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

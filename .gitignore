@@ -1,0 +1,4 @@
+target/
+**/test_snapshots/
+deployments/last-run.log
+.DS_Store
