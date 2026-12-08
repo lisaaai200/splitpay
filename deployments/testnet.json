@@ -1,0 +1,40 @@
+{
+  "network": "testnet",
+  "contract_id": "CA5K3H33K6KEX3BWTGDRPV6V2NVTIAUM2VDLOMQ76O3SKQJIAPQPC6D3",
+  "wasm_sha256": "680e93890ee3a4ef890b2b1cb3adec78de1098fbb5cb70f6f26a4d98eab931b1",
+  "deploy_tx": "fe8555652d55c66c29954725ceb8d4ecc64d28299832d7360f2db24a6aa9e34f",
+  "deployed_at": "2026-12-08T11:45:40Z",
+  "token_native_xlm_sac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "organiser": "GC4ZDNIV4FSY3DDFEP4ZEMIHBV63QOI4IAIP5UE6E6JTSVWFJ44EY3PV",
+  "payee": "GBVC5T37BWFMR7SPBXCWTXZFWQ4C4V76SBYXSJBFZ57OHSKQVLUOSL2S",
+  "demo_runs": [
+    {
+      "tab_id": "0",
+      "open_tx": "b7e4ef146504da17ed46297b7941e104105e5a1a325614743f40041628374ec2",
+      "payments": [
+        {
+          "payer": "GADWORBEO34KIMMMPM3236JKUR46VSASRL463OZVCBVYMYAIPNWB3TBU",
+          "amount": "250000000",
+          "tx": "456f608f17aa2f32934af00d887f215d9d10cd59765f7da150c715535241d4b3",
+          "status_after": "Open"
+        },
+        {
+          "payer": "GCBXQH3GYDQMZ5V5ZZORLOD4CJP7TGZRTD43IUDQANS66OBYXGUE57G3",
+          "amount": "150000000",
+          "tx": "5d61092573b465d6b754a22b103efc8d2ed240e35cafc72b2775d6ed38da75fd",
+          "status_after": "Open"
+        },
+        {
+          "payer": "GBKYYKIPXAUFMX25LBPD6IHE5B44VYQWHXDRIGZC7VKNB6UB4HIHPEX3",
+          "amount": "100000000",
+          "tx": "c69ef266ab168e12fff7229d07b40df6dd3d3c74184159fc0e97710524724d2f",
+          "status_after": "Settled"
+        }
+      ],
+      "final_status": "Settled",
+      "payee_balance_before": "100000000000",
+      "payee_balance_after": "100500000000",
+      "at": "2026-12-08T11:46:01Z"
+    }
+  ]
+}

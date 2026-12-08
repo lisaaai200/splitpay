@@ -76,6 +76,18 @@ cargo test                    # 11 unit tests
 stellar contract build        # -> target/wasm32v1-none/release/splitpay.wasm (~9 KB)
 ```
 
+## Live on Stellar testnet
+
+| | |
+|---|---|
+| Contract | [`CA5K3H33K6KEX3BWTGDRPV6V2NVTIAUM2VDLOMQ76O3SKQJIAPQPC6D3`](https://stellar.expert/explorer/testnet/contract/CA5K3H33K6KEX3BWTGDRPV6V2NVTIAUM2VDLOMQ76O3SKQJIAPQPC6D3) |
+| Wasm sha256 | `680e93890ee3a4ef890b2b1cb3adec78de1098fbb5cb70f6f26a4d98eab931b1` |
+| Deploy tx | [`fe855565…a9e34f`](https://stellar.expert/explorer/testnet/tx/fe8555652d55c66c29954725ceb8d4ecc64d28299832d7360f2db24a6aa9e34f) |
+| Demo tab #0 | 3 payers (25 + 15 + 10 XLM) → auto-settled to payee, final tx [`c69ef266…724d2f`](https://stellar.expert/explorer/testnet/tx/c69ef266ab168e12fff7229d07b40df6dd3d3c74184159fc0e97710524724d2f) |
+
+All tx hashes are in `deployments/testnet.json`.
+
+
 ## Deploy to testnet + scripted demo
 
 ```bash
