@@ -6,6 +6,9 @@ without anyone fronting the cash or chasing friends for their share.
 Built for the **Build Your Bridge** hackathon (Rise In × Stellar, build window 8–20 Dec 2026),
 Payments & Remittances theme.
 
+**Demo video (58 s):** https://github.com/lisaaai200/splitpay/releases/download/v0.1.0-testnet/splitpay-demo.mp4  
+**Testnet contract:** [CA5K3H33…C6D3](https://stellar.expert/explorer/testnet/contract/CA5K3H33K6KEX3BWTGDRPV6V2NVTIAUM2VDLOMQ76O3SKQJIAPQPC6D3)
+
 ## The problem
 
 When a group splits a dinner, a holiday villa, or pools money to send home, one person usually pays
